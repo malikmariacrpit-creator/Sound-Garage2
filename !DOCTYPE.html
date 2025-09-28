@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Car Garage Decor - Customer Reviews</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            min-height: 100vh;
+        }
+        .comment-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .comment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .copy-btn:hover {
+            background-color: #2563eb;
+        }
+        .copied::after {
+            content: 'Copied!';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #22c55e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            opacity: 0;
+            animation: fadeInOut 1s ease-in-out;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+    <div class="max-w-4xl w-full">
+        <h1 class="text-4xl font-bold text-white text-center mb-8">Sound Car Garage Decor - Customer Reviews</h1>
+        <div id="comments-container" class="space-y-4">
+            <!-- Comments will be dynamically added here -->
+        </div>
+    </div>
+
+    <script>
+        const comments = [
+            "Very professional and polite staff. They really know about car sound systems and helped me get exactly what I was looking for.",
+            "Best place for music lovers! The stereo installation was quick, professional, and the sound system is just amazing.",
+            "I compared prices at different shops, but here I found the best deal. Great sound system and super friendly service.",
+            "Professional setup with genuine products. The stereo system in my car now feels premium. Highly recommend this shop.",
+            "The price was fair, the staff was friendly, and the stereo sound quality is top-notch. Couldn’t have asked for better service.",
+            "They have all types of car sound systems — from budget to premium. The team is very professional and gives honest suggestions.",
+            "My car stereo had issues, and they fixed it quickly at a good price. Very friendly and professional team.",
+            "I love the new stereo installed here. Amazing sound system, professional installation, and very pocket-friendly prices.",
+            "They treat customers with respect and listen to every detail. The finishing work is very good. My family also appreciated the new car look.",
+            "Quick service, transparent pricing, and genuine products. I never felt pressured to buy unnecessary stuff.",
+            "My car feels premium after the seat covers and ambient lighting installation. Great job by Sound Car Garage Decor team!",
+            "Friendly staff and excellent product knowledge. They even gave me tips on maintaining the accessories for long-lasting use.",
+            "This is now my go-to place for car accessories. Reasonable rates, quality products, and great after-sales service.",
+            "Best sound system upgrade I ever had! The stereo quality is crystal clear and the bass is amazing. Price was very reasonable too.",
+            "Friendly staff and very professional work. They guided me to the right stereo system within my budget. Loved the service.",
+            "Wide collection of car stereos and sound systems. The team explained the difference between models and helped me choose the best one at the best price.",
+            "I got a new car stereo installed here. The fitting was neat, the sound system works perfectly, and the price was affordable.",
+            "Very professional and honest service. The team explained everything clearly and helped me choose the right car accessories. My car looks brand new now!",
+            "Wide range of car decor and audio systems available here. Great prices compared to other shops in the area. Highly recommended!",
+            "Super quick installation and neat work. I got seat covers and sound system installed — both are top quality. Loved the experience.",
+            "Excellent customer service. They really care about customer satisfaction and give genuine suggestions instead of just selling expensive items.",
+            "My friend recommended this shop and I am so glad I came here. Very friendly staff, good collection, and budget-friendly options.",
+            "I got my car music system upgraded here. The sound quality is next level! Definitely the best car decor shop around.",
+            "Neat and clean work with proper fitting. No shortcuts taken. My car interior looks amazing now. Will visit again soon.",
+            "Affordable, trustworthy, and professional. They even fixed a small issue free of charge. Really appreciate the gesture.",
+            "Lots of options for seat covers, floor mats, lights, and accessories. The owner is very polite and knowledgeable.",
+            "Best place in town for car audio. The bass and clarity after installation are just perfect. Highly recommended for music lovers."
+        ];
+
+        const container = document.getElementById('comments-container');
+
+        comments.forEach((comment, index) => {
+            const commentCard = document.createElement('div');
+            commentCard.className = 'comment-card bg-white p-4 rounded-lg shadow-lg flex justify-between items-center';
+            commentCard.innerHTML = `
+                <p class="text-gray-800">${comment}</p>
+                <button class="copy-btn bg-blue-500 text-white px-4 py-2 rounded-lg relative" onclick="copyComment(${index})">Copy</button>
+            `;
+            container.appendChild(commentCard);
+        });
+
+        function copyComment(index) {
+            const comment = comments[index];
+            navigator.clipboard.writeText(comment).then(() => {
+                const button = document.getElementsByClassName('copy-btn')[index];
+                button.classList.add('copied');
+                setTimeout(() => button.classList.remove('copied'), 1000);
+            });
+        }
+    </script>
+</body>
+</html>
